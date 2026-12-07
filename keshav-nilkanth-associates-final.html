@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keshav Nilkanth & Associates | Chartered Compliance Partners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B3A5C; --ink-light:#2F5D8A; --ink-dark:#0E223A;
+    --paper:#FFFFFF; --paper-dark:#EFF4F9;
+    --brass:#2E7BC4; --brass-light:#6FAADE;
+    --charcoal:#1A2530; --muted:#5B6B7A;
+    --tick:#2F5D8A; --tick-bg:#E7F0F8;
+    --white:#FFFFFF; --line:rgba(27,58,92,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper);color:var(--charcoal);font-family:'Manrope',sans-serif;line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:700;color:var(--ink);letter-spacing:-0.01em;}
+  .mono{font-family:'Space Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  .pill-eyebrow{
+    display:inline-flex;align-items:center;background:var(--tick-bg);color:var(--tick);
+    font-family:'Space Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.1em;
+    text-transform:uppercase;padding:7px 16px;border-radius:20px;margin-bottom:18px;
+  }
+  .section-head{max-width:640px;margin:0 auto 54px;text-align:center;}
+  .section-head h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin-bottom:14px;}
+  .section-head p{color:var(--muted);font-size:15.5px;}
+  section{scroll-margin-top:140px;}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ===== TOPBAR ===== */
+  .topbar{background:var(--ink-dark);color:rgba(247,244,234,0.8);}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding:7px 32px;font-size:12px;}
+  .topbar-left{display:flex;gap:22px;}
+  .topbar-left a{color:rgba(247,244,234,0.8);}
+  .topbar-left a:hover{color:var(--brass-light);}
+  .topbar-right{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:0.04em;}
+
+  /* ===== NAV ===== */
+  header{position:sticky;top:0;z-index:200;background:var(--ink);box-shadow:0 2px 12px rgba(0,0,0,0.12);}
+  nav{max-width:1180px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .logo-slot{
+    width:44px;height:44px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .logo-slot svg{width:100%;height:100%;}
+  .brand-text{display:flex;flex-direction:column;line-height:1.2;}
+  .brand-text .name{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:17px;color:var(--paper);}
+  .brand-text .tag{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:0.08em;color:var(--paper);text-transform:uppercase;margin-top:2px;}
+  .nav-links{display:flex;align-items:center;gap:30px;}
+  .nav-links a{font-size:13.5px;font-weight:500;color:rgba(247,244,234,0.88);display:flex;align-items:center;gap:5px;}
+  .nav-links a:hover{color:var(--brass-light);}
+  .nav-links .caret{font-size:9px;opacity:0.6;}
+  .nav-cta{
+    background:var(--brass);color:var(--white);padding:11px 22px;border-radius:4px;
+    font-size:13.5px;font-weight:600;transition:background .2s ease;
+  }
+  .nav-cta:hover{background:var(--brass-light);}
+  .burger{display:none;flex-direction:column;gap:5px;}
+  .burger span{width:24px;height:1.5px;background:var(--paper);}
+
+  /* trust badges strip */
+  .badges-strip{background:var(--paper-dark);border-bottom:1px solid var(--line);}
+  .badges-strip .wrap{display:flex;justify-content:center;gap:34px;padding:13px 32px;flex-wrap:wrap;}
+  .badge-item{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;}
+
+  /* ===== HERO ===== */
+  .hero{background:linear-gradient(120deg,var(--ink-dark) 0%,var(--ink) 45%,var(--ink-light) 100%);padding:88px 0 90px;position:relative;overflow:hidden;}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:start;position:relative;}
+  .hero-badge{
+    display:inline-flex;align-items:center;background:rgba(247,244,234,0.08);border:1px solid rgba(212,164,92,0.4);
+    color:var(--brass-light);font-family:'Space Mono',monospace;font-size:11.5px;font-weight:600;
+    letter-spacing:0.1em;padding:9px 18px;border-radius:20px;margin-bottom:26px;
+  }
+  .hero h1{font-size:clamp(36px,4.8vw,56px);line-height:1.08;color:var(--paper);margin-bottom:22px;}
+  .hero h1 .accent{color:var(--brass-light);}
+  .hero p.lede{font-size:16px;color:rgba(247,244,234,0.72);max-width:480px;margin-bottom:16px;}
+  .hero .quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--brass-light);margin-bottom:32px;}
+  .hero-ctas{display:flex;gap:14px;margin-bottom:34px;flex-wrap:wrap;}
+  .btn-solid{background:var(--tick);color:var(--white);padding:15px 26px;border-radius:5px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:background .2s ease;}
+  .btn-solid:hover{background:#0E223A;}
+  .btn-outline-light{padding:15px 26px;border-radius:5px;font-size:14px;font-weight:600;border:1.5px solid rgba(247,244,234,0.4);color:var(--paper);transition:all .2s ease;}
+  .btn-outline-light:hover{background:rgba(247,244,234,0.1);border-color:var(--paper);}
+  .check-pills{display:flex;flex-wrap:wrap;gap:10px;}
+  .check-pill{
+    font-size:12.5px;color:rgba(247,244,234,0.85);background:rgba(247,244,234,0.07);
+    border:1px solid rgba(247,244,234,0.16);padding:7px 14px;border-radius:20px;
+  }
+  .check-pill b{color:var(--tick);font-weight:700;margin-right:2px;}
+
+  .track-card{background:rgba(247,244,234,0.06);border:1px solid rgba(247,244,234,0.18);border-radius:12px;padding:30px;backdrop-filter:blur(6px);}
+  .track-card h4{color:var(--paper);font-size:17px;border-bottom:1px solid rgba(247,244,234,0.16);padding-bottom:16px;margin-bottom:20px;}
+  .track-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px;}
+  .track-mini{padding:2px 0;}
+  .track-mini .num{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--brass-light);line-height:1;}
+  .track-mini .lbl{font-size:11.5px;color:rgba(247,244,234,0.65);margin-top:6px;}
+  .track-cta{
+    display:block;text-align:center;background:var(--brass);color:var(--white);padding:14px;border-radius:6px;
+    font-size:14px;font-weight:600;transition:background .2s ease;
+  }
+  .track-cta:hover{background:var(--brass-light);}
+
+  /* ===== SERVICES ===== */
+  .services{padding:100px 0;}
+  .tab-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:44px;}
+  .tab-btn{
+    padding:11px 22px;border-radius:24px;border:1.5px solid var(--line);font-size:13.5px;font-weight:600;
+    color:var(--charcoal);background:var(--white);transition:all .2s ease;display:flex;align-items:center;gap:8px;
+  }
+  .tab-btn.active{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+  .tab-btn:hover:not(.active){border-color:var(--brass);}
+  .svc-panel{display:none;}
+  .svc-panel.active{display:grid;}
+  .svc-panel{grid-template-columns:repeat(3,1fr);gap:22px;}
+  .svc-card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:28px 26px;transition:box-shadow .2s ease,transform .2s ease;}
+  .svc-card:hover{box-shadow:0 16px 30px rgba(27,58,92,0.1);transform:translateY(-3px);}
+  .svc-icon{
+    width:46px;height:46px;border-radius:10px;background:var(--tick-bg);color:var(--tick);
+    display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:16px;font-weight:700;
+  }
+  .svc-card h3{font-size:17px;margin-bottom:8px;}
+  .svc-card p{font-size:13.5px;color:var(--muted);margin-bottom:16px;}
+  .svc-link{font-size:13px;font-weight:600;color:var(--tick);}
+  .svc-link:hover{text-decoration:underline;}
+
+  /* ===== WHY CHOOSE US ===== */
+  .why{padding:100px 0;background:var(--paper-dark);}
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+  .why-left h2{font-size:clamp(28px,3.4vw,38px);line-height:1.15;margin-bottom:28px;}
+  .why-item{display:flex;gap:16px;margin-bottom:26px;}
+  .why-icon{width:42px;height:42px;border-radius:8px;background:var(--tick);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+  .why-item h3{font-size:15.5px;margin-bottom:4px;}
+  .why-item p{font-size:13.5px;color:var(--muted);}
+  .why-card{background:var(--ink);border-radius:14px;padding:34px 30px;color:var(--paper);}
+  .why-card h3{color:var(--paper);font-size:20px;margin-bottom:8px;}
+  .why-card>p{color:rgba(247,244,234,0.65);font-size:13.5px;margin-bottom:26px;}
+  .why-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px;}
+  .why-stat{background:rgba(247,244,234,0.06);border:1px solid rgba(247,244,234,0.14);border-radius:8px;padding:18px;text-align:center;}
+  .why-stat .num{font-family:'Cormorant Garamond',serif;font-size:27px;color:var(--brass-light);font-weight:600;}
+  .why-stat .lbl{font-size:11.5px;color:rgba(247,244,234,0.65);margin-top:4px;}
+  .cert-pills{display:flex;flex-wrap:wrap;gap:9px;}
+  .cert-pill{
+    font-size:11.5px;
+    color:#FFFFFF;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.18);
+    padding:6px 12px;
+    border-radius:20px;
+}
+
+  /* ===== PACKAGES ===== */
+  .packages{padding:100px 0;}
+  .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .pkg-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:32px 28px;display:flex;flex-direction:column;position:relative;}
+  .pkg-card.featured{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+  .pkg-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--brass);color:var(--white);font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.08em;padding:6px 16px;border-radius:20px;font-weight:600;text-transform:uppercase;white-space:nowrap;}
+  .pkg-name{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--brass);margin-bottom:14px;font-weight:600;}
+  .pkg-card.featured .pkg-name{color:var(--brass-light);}
+  .pkg-price{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;margin-bottom:4px;}
+  .pkg-price span{font-size:13px;color:var(--muted);font-family:'Manrope',sans-serif;font-weight:400;}
+  .pkg-card.featured .pkg-price span{color:rgba(247,244,234,0.55);}
+  .pkg-sub{font-size:13px;color:var(--muted);margin-bottom:24px;}
+  .pkg-card.featured .pkg-sub{color:rgba(247,244,234,0.65);}
+  .pkg-feats{flex:1;margin-bottom:26px;}
+  .pkg-feats li{font-size:13.5px;padding:9px 0;display:flex;gap:9px;align-items:flex-start;}
+  .pkg-feats li .tick{color:var(--tick);font-weight:700;}
+  .pkg-card.featured .pkg-feats li .tick{color:var(--brass-light);}
+  .pkg-btn{text-align:center;padding:13px;border-radius:6px;border:1.5px solid var(--ink);color:var(--ink);font-size:13.5px;font-weight:600;transition:all .2s ease;}
+  .pkg-btn:hover{background:var(--ink);color:var(--paper);}
+  .pkg-card.featured .pkg-btn{background:var(--brass);border-color:var(--brass);color:var(--white);}
+  .pkg-card.featured .pkg-btn:hover{background:var(--brass-light);border-color:var(--brass-light);}
+
+  /* ===== REVIEWS ===== */
+  .reviews{padding:100px 0;background:var(--paper-dark);}
+  .rev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .rev-card{background:var(--white);border-radius:12px;padding:28px 26px;box-shadow:0 4px 18px rgba(27,58,92,0.05);}
+  .stars{color:var(--brass);font-size:14px;letter-spacing:2px;margin-bottom:16px;}
+  .rev-quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14.5px;color:var(--charcoal);line-height:1.65;margin-bottom:22px;}
+  .rev-who{display:flex;align-items:center;gap:12px;}
+  .rev-avatar{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:12px;font-weight:600;}
+  .rev-who .n{font-size:13.5px;font-weight:600;color:var(--ink);}
+  .rev-who .r{font-size:11.5px;color:var(--muted);}
+
+  /* ===== TEAM ===== */
+  .team{padding:100px 0;}
+  .team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;max-width:640px;margin:0 auto;}
+  .team-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:38px 30px;text-align:center;}
+  .avatar{width:80px;height:80px;border-radius:50%;margin:0 auto 18px;background:linear-gradient(135deg,var(--ink),var(--tick));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;color:var(--paper);}
+  .team-card h3{font-size:18px;margin-bottom:6px;}
+  .team-role{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--tick);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px;font-weight:600;}
+  .exp-badge{display:inline-block;font-family:'Space Mono',monospace;font-size:10.5px;font-weight:600;color:var(--brass);background:rgba(184,134,62,0.12);padding:5px 13px;border-radius:20px;margin-bottom:16px;}
+  .team-card p{font-size:13.5px;color:var(--muted);}
+
+  /* ===== FAQ ===== */
+  .faq{padding:100px 0;background:var(--paper-dark);}
+  .faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
+  .faq-item{background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  .faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;font-size:14.5px;font-weight:600;color:var(--ink);text-align:left;}
+  .faq-plus{width:26px;height:26px;border-radius:50%;background:var(--tick-bg);color:var(--tick);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;transition:transform .25s ease;}
+  .faq-item.open .faq-plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-a p{padding:0 24px 20px;font-size:13.5px;color:var(--muted);}
+
+  /* ===== CONTACT ===== */
+  .contact{padding:100px 0;}
+  .contact .section-head{margin-bottom:60px;}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;}
+  .contact-info h3{font-size:22px;margin-bottom:14px;}
+  .contact-info>p{font-size:14px;color:var(--muted);margin-bottom:30px;}
+  .info-row{display:flex;gap:16px;margin-bottom:22px;}
+  .info-icon{width:42px;height:42px;border-radius:8px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+  .info-label{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--brass);font-weight:600;margin-bottom:4px;}
+  .info-row div p{font-size:14px;color:var(--charcoal);font-weight:500;line-height:1.5;}
+
+  .contact-form{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:34px;box-shadow:0 10px 34px rgba(27,58,92,0.06);}
+  .contact-form h3{font-size:19px;margin-bottom:22px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .form-group label{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:7px;}
+  .form-group input, .form-group select, .form-group textarea{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:6px;font-family:'Manrope',sans-serif;font-size:13.5px;background:var(--paper);color:var(--charcoal);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus{outline:2px solid var(--tick);outline-offset:1px;}
+  .form-group{margin-bottom:16px;}
+  .form-submit{width:100%;background:var(--tick);color:var(--white);padding:15px;border-radius:6px;font-size:14.5px;font-weight:600;transition:background .2s ease;}
+  .form-submit:hover{background:#0E223A;}
+  .form-note{font-size:12px;color:var(--muted);text-align:center;margin-top:12px;}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--ink-dark);color:rgba(247,244,234,0.75);padding:70px 0 26px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(247,244,234,0.12);}
+  .foot-brand-name{font-family:'Cormorant Garamond',serif;font-weight:700;color:var(--paper);font-size:19px;margin-bottom:6px;}
+  .foot-tag{color:var(--brass-light);font-size:12px;margin-bottom:16px;}
+  .foot-desc{font-size:13px;line-height:1.7;margin-bottom:20px;max-width:280px;}
+  .foot-social{display:flex;gap:10px;}
+  .foot-social a{width:34px;height:34px;border-radius:50%;background:rgba(247,244,234,0.08);display:flex;align-items:center;justify-content:center;font-size:13px;}
+  .foot-social a:hover{background:var(--brass);}
+  .foot-col h4{font-family:'Space Mono',monospace;color:var(--brass-light);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:18px;font-weight:600;}
+  .foot-col a{display:block;font-size:13.5px;margin-bottom:11px;color:rgba(247,244,234,0.72);}
+  .foot-col a:hover{color:var(--brass-light);}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;flex-wrap:wrap;gap:12px;font-size:12px;color:rgba(247,244,234,0.5);}
+  .foot-bottom a{color:rgba(247,244,234,0.5);margin-left:20px;}
+  .foot-bottom a:hover{color:var(--brass-light);}
+
+  /* floating chat */
+  .float-chat{
+    position:fixed;bottom:26px;right:26px;z-index:300;width:56px;height:56px;border-radius:50%;
+    background:var(--tick);color:var(--white);display:flex;align-items:center;justify-content:center;
+    font-size:23px;box-shadow:0 10px 26px rgba(63,122,92,0.4);transition:transform .2s ease;
+  }
+  .float-chat:hover{transform:scale(1.08);}
+
+  @media(max-width:980px){
+    .nav-links{position:fixed;top:0;right:0;height:100vh;width:78%;max-width:320px;background:var(--ink);
+      flex-direction:column;align-items:flex-start;padding:90px 30px;gap:24px;transform:translateX(100%);transition:transform .3s ease;box-shadow:-10px 0 30px rgba(0,0,0,0.2);}
+    .nav-links.open{transform:translateX(0);}
+    .burger{display:flex;}
+    .badges-strip .wrap{gap:16px;}
+    .hero .wrap{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .svc-panel{grid-template-columns:1fr 1fr;}
+    .pkg-grid{grid-template-columns:1fr;}
+    .rev-grid{grid-template-columns:1fr;}
+    .team-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:32px;}
+  }
+  @media(max-width:600px){
+    .svc-panel{grid-template-columns:1fr;}
+    .track-mini-grid{grid-template-columns:1fr 1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-left">
+      <a href="mailto:keshav.nilkanth@gmail.com">✉ keshav.nilkanth@gmail.com</a>
+      <a href="tel:+919421664942">☎ +91 94216 64942</a>
+    </div>
+    <div class="topbar-right">MON – SAT · 9:30 AM – 7:00 PM</div>
+  </div>
+</div>
+
+<header>
+  <nav>
+    <div class="brand">
+      <div class="logo-slot">
+        <svg viewBox="0 0 220 220" role="img" aria-label="KNA emblem">
+          <circle cx="110" cy="110" r="100" fill="#1B3A5C" stroke="#2E7BC4" stroke-width="4"/>
+          <circle cx="110" cy="110" r="82" fill="none" stroke="#6FAADE" stroke-width="1.5" opacity="0.5"/>
+          <text x="110" y="128" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="52" letter-spacing="-1" fill="#F7F4EA">KNA</text>
+          <line x1="72" y1="142" x2="148" y2="142" stroke="#2E7BC4" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="name">Keshav Nilkanth &amp; Associates</span>
+        <span class="tag">Chartered Compliance Partners</span>
+      </div>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services <span class="caret">▾</span></a>
+      <a href="#why">Why Us</a>
+      <a href="#packages">Packages</a>
+      <a href="#team">Our Team</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="nav-cta">Get Started</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="badges-strip">
+  <div class="wrap">
+    <div class="badge-item">🏦 EPFO &amp; ESIC Registered</div>
+    <div class="badge-item">⚡ 48-Hour Response</div>
+    <div class="badge-item">🔒 100% Confidential</div>
+    <div class="badge-item">📞 Dedicated Support</div>
+    <div class="badge-item">💰 Transparent Pricing</div>
+    <div class="badge-item">📍 Swargate, Pune</div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="hero-badge">INDIA'S TRUSTED COMPLIANCE EXPERTS</div>
+      <h1>Register. File.<br><span class="accent">Stay Compliant.</span></h1>
+      <p class="lede">Keshav Nilkanth &amp; Associates — end-to-end EPF, ESIC, Professional Tax and MLWF compliance for growing businesses.</p>
+      <p class="quote">"Compliance you never have to think about."</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-solid">📋 Free Consultation</a>
+        <a href="#services" class="btn-outline-light">View All Services →</a>
+      </div>
+      <div class="check-pills">
+        <span class="check-pill"><b>✓</b>EPF Registration</span>
+        <span class="check-pill"><b>✓</b>ESIC Filing</span>
+        <span class="check-pill"><b>✓</b>PT Returns</span>
+        <span class="check-pill"><b>✓</b>MLWF Compliance</span>
+        <span class="check-pill"><b>✓</b>Audit Support</span>
+      </div>
+    </div>
+    <div class="track-card">
+      <h4>Our Track Record</h4>
+      <div class="track-mini-grid">
+        <div class="track-mini"><div class="num">300+</div><div class="lbl">Happy Clients</div></div>
+        <div class="track-mini"><div class="num">12+ Yrs</div><div class="lbl">Experience</div></div>
+        <div class="track-mini"><div class="num">98%</div><div class="lbl">Success Rate</div></div>
+        <div class="track-mini"><div class="num">4+</div><div class="lbl">Services</div></div>
+      </div>
+      <a href="#contact" class="track-cta">🚀 Start Today — It's Free!</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="pill-eyebrow">Our Services</div>
+      <h2>Complete Statutory Compliance Services</h2>
+      <p>From registration to monthly filing — we cover every EPF, ESIC, Professional Tax and MLWF requirement.</p>
+    </div>
+    <div class="tab-row reveal">
+      <button class="tab-btn active" data-tab="epf">🗂 EPF</button>
+      <button class="tab-btn" data-tab="esic">🩺 ESIC</button>
+      <button class="tab-btn" data-tab="pt">📊 Professional Tax</button>
+      <button class="tab-btn" data-tab="mlwf">🤝 MLWF</button>
+    </div>
+
+    <div class="svc-panel active" data-panel="epf">
+      <div class="svc-card"><div class="svc-icon">01</div><h3>Registration</h3><p>Complete EPF establishment registration handled end to end with the EPFO.</p><a class="svc-link" href="#contact">Enquire →</a></div>
+      <div class="svc-card"><div class="svc-icon">02</div><h3>Monthly ECR Return Filing</h3><p>Accurate, on-time Electronic Challan-cum-Return filing every single month.</p><a class="svc-link" href="#contact">Enquire →</a></div>
+      <div class="svc-card"><div class="svc-icon">03</div><h3>Compliance Audit &amp; Inspection Support</h3><p>We prepare your records and represent you through EPFO inspections.</p><a class="svc-link" href="#contact">Enquire →</a></div>
+    </div>
+
+    <div class="svc-panel" data-panel="esic">
+      <div class="svc-card"><div class="svc-icon">01</div><h3>Registration</h3><p>ESIC establishment and employee registration, done right the first time.</p><a class="svc-link" href="#contact">Enquire →</a></div>
+      <div class="svc-card"><div class="svc-icon">02</div><h3>Monthly Return Filing</h3><p>Timely monthly ESIC contribution filing so your employees stay covered.</p><a class="svc-link" href="#contact">Enquire →</a></div>
+      <div class="svc-card"><div class="svc-icon">03</div><h3>Compliance Audit &amp; Inspection Support</h3><p>Full documentation and representation support during ESIC inspections.</p><a class="svc-link" href="#contact">Enquire →</a></div>
+    </div>
+
+    <div class="svc-panel" data-panel="pt">
+      <div class="svc-card"><div class="svc-icon">01</div><h3>Registration</h3><p>Professional Tax registration for your business and employees.</p><a class="svc-link" href="#contact">Enquire →</a></div>
+      <div class="svc-card"><div class="svc-icon">02</div><h3>Monthly Return Filing</h3><p>Professional Tax returns filed monthly, without delay or penalty.</p><a class="svc-link" href="#contact">Enquire →</a></div>
+      <div class="svc-card"><div class="svc-icon">03</div><h3>Compliance Audit &amp; Inspection Support</h3><p>Ready documentation and support whenever the department comes calling.</p><a class="svc-link" href="#contact">Enquire →</a></div>
+    </div>
+
+    <div class="svc-panel" data-panel="mlwf">
+      <div class="svc-card"><div class="svc-icon">01</div><h3>Registration</h3><p>Maharashtra Labour Welfare Fund registration for eligible establishments.</p><a class="svc-link" href="#contact">Enquire →</a></div>
+      <div class="svc-card"><div class="svc-icon">02</div><h3>Return Filing</h3><p>Half-yearly MLWF contribution returns filed accurately and on time.</p><a class="svc-link" href="#contact">Enquire →</a></div>
+      <div class="svc-card"><div class="svc-icon">03</div><h3>Compliance Audit &amp; Inspection Support</h3><p>End-to-end support if your MLWF filings are ever reviewed or inspected.</p><a class="svc-link" href="#contact">Enquire →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap why-grid">
+    <div class="why-left reveal">
+      <div class="pill-eyebrow">Why Choose Us</div>
+      <h2>Your Business Deserves Expert Hands</h2>
+      <div class="why-item">
+        <div class="why-icon">⚡</div>
+        <div><h3>Fastest Turnaround</h3><p>Most filings completed well before the due date. No delays, no last-minute panic.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🎓</div>
+        <div><h3>CMA &amp; Partner-Led Team</h3><p>Led by CMA Keshav Nilkanth with deep expertise in statutory compliance.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">💰</div>
+        <div><h3>Transparent Pricing</h3><p>No hidden charges, no surprise fees. You always know exactly what you're paying.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🤝</div>
+        <div><h3>End-to-End Support</h3><p>From registration to ongoing filing — your long-term compliance partner.</p></div>
+      </div>
+    </div>
+    <div class="why-card reveal">
+      <h3>Trusted by 300+ Businesses</h3>
+      <p>Businesses across Maharashtra rely on us for their statutory compliance needs.</p>
+      <div class="why-stats">
+        <div class="why-stat"><div class="num">300+</div><div class="lbl">Clients Served</div></div>
+        <div class="why-stat"><div class="num">12+ Yrs</div><div class="lbl">In Business</div></div>
+        <div class="why-stat"><div class="num">98%</div><div class="lbl">Success Rate</div></div>
+        <div class="why-stat"><div class="num">4+</div><div class="lbl">Core Services</div></div>
+      </div>
+      <div class="cert-pills">
+        <span class="cert-pill">✓ EPFO Compliant</span>
+        <span class="cert-pill">✓ ESIC Registered</span>
+        <span class="cert-pill">✓ CMA Certified</span>
+        <span class="cert-pill">✓ Data Secure</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="packages" id="packages">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="pill-eyebrow">Packages</div>
+      <h2>Simple, Transparent Pricing</h2>
+      <p>Choose the plan that fits your business. All plans include expert support.</p>
+    </div>
+    <div class="pkg-grid reveal">
+      <div class="pkg-card">
+        <div class="pkg-name">Monthly</div>
+        <div class="pkg-price">₹999<span> /mo onwards</span></div>
+        <div class="pkg-sub">Pay-as-you-go compliance for a single service.</div>
+        <ul class="pkg-feats">
+          <li><span class="tick">✓</span>One service of your choice</li>
+          <li><span class="tick">✓</span>Monthly return filing</li>
+          <li><span class="tick">✓</span>Email &amp; call support</li>
+        </ul>
+        <a href="#contact" class="pkg-btn">Get Started</a>
+      </div>
+      <div class="pkg-card featured">
+        <div class="pkg-tag">★ Most Popular</div>
+        <div class="pkg-name">Annual</div>
+        <div class="pkg-price">₹9999<span> /yr onwards</span></div>
+        <div class="pkg-sub">Full-year coverage across all four services.</div>
+        <ul class="pkg-feats">
+          <li><span class="tick">✓</span>All 4 core services</li>
+          <li><span class="tick">✓</span>Priority monthly filing</li>
+          <li><span class="tick">✓</span>Compliance audit support</li>
+          <li><span class="tick">✓</span>Dedicated point of contact</li>
+        </ul>
+        <a href="#contact" class="pkg-btn">Get Started</a>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-name">Custom</div>
+        <div class="pkg-price">Custom</div>
+        <div class="pkg-sub">Built around headcount, sector and inspection history.</div>
+        <ul class="pkg-feats">
+          <li><span class="tick">✓</span>Tailored scope of work</li>
+          <li><span class="tick">✓</span>Multi-location support</li>
+          <li><span class="tick">✓</span>Inspection &amp; audit readiness</li>
+        </ul>
+        <a href="#contact" class="pkg-btn">Request a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="pill-eyebrow">Client Reviews</div>
+      <h2>What Our Clients Say</h2>
+      <p>Real feedback from real business owners who trust us.</p>
+    </div>
+    <div class="rev-grid reveal">
+      <div class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p class="rev-quote">"Our EPF and ESIC filings are completely off our plate now. Keshav Nilkanth &amp; Associates keeps everything on time, every month, without us having to follow up."</p>
+        <div class="rev-who"><div class="rev-avatar">YP</div><div><div class="n">Yogeshwari Pujari</div><div class="r">Tavasya Contracts Private Limited</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p class="rev-quote">"As a growing contracting firm, staying compliant across multiple sites was a real challenge. Their team brought structure to it from day one."</p>
+        <div class="rev-who"><div class="rev-avatar">AA</div><div><div class="n">Anang Kalburgi</div><div class="r">Purnaka Tech Private Limited</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p class="rev-quote">"Managing labour compliance across our project sites used to be a headache. Now our PT and MLWF filings are handled without a single delay."</p>
+        <div class="rev-who"><div class="rev-avatar">SP</div><div><div class="n">Shubham Patil</div><div class="r">Vishwaraaj Industrial Projects</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p class="rev-quote">"They understood our needs as a small, growing lab and never made compliance feel complicated. Transparent pricing and quick responses every time."</p>
+        <div class="rev-who"><div class="rev-avatar">SS</div><div><div class="n">Sadashiv Sasanur</div><div class="r">3D Point Lab</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="pill-eyebrow">Our Team</div>
+      <h2>Meet the Experts</h2>
+      <p>Qualified professionals dedicated to your compliance needs.</p>
+    </div>
+    <div class="team-grid reveal">
+      <div class="team-card">
+        <div class="avatar">KN</div>
+        <h3>CMA Keshav Nilkanth</h3>
+        <div class="team-role">Founder &amp; Cost Management Accountant</div>
+        <div class="exp-badge">12+ Years Experience</div>
+        <p>Keshav has spent over twelve years advising businesses on EPF, ESIC and labour welfare compliance. As founder, he personally oversees every major filing and inspection, ensuring the firm's work reflects the highest standard of accuracy.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar">AK</div>
+        <h3>Aadinath Kadam</h3>
+        <div class="team-role">Partner, Compliance &amp; Audit</div>
+        <div class="exp-badge">6+ Years Experience</div>
+        <p>Accounting, Taxation, and Compliance Professional with 6+ years of experience (2020–Present) in statutory compliance. Experienced in managing EPF, ESIC, Labour Welfare Fund (LWF), Payroll Compliance, GST, TDS, Income Tax, ROC/MCA Compliances, and Payroll Processing. Skilled in ensuring timely statutory filings, regulatory compliance, and end-to-end employee benefit administration while supporting businesses with accurate financial and compliance solutions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="pill-eyebrow">FAQ</div>
+      <h2>Frequently Asked Questions</h2>
+      <p>Quick answers to common questions about our services.</p>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q">How long does EPF registration take?<span class="faq-plus">+</span></button>
+        <div class="faq-a"><p>Most EPF establishment registrations are completed within 5–7 working days, once all documents are submitted.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What documents are needed for ESIC registration?<span class="faq-plus">+</span></button>
+        <div class="faq-a"><p>PAN, incorporation certificate, address proof, employee details and bank account details of the business.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can you file previous months' PT returns?<span class="faq-plus">+</span></button>
+        <div class="faq-a"><p>Yes, we handle backdated Professional Tax filings along with any applicable late fee calculations.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you handle inspection and audit support?<span class="faq-plus">+</span></button>
+        <div class="faq-a"><p>Yes — across EPF, ESIC, PT and MLWF, we prepare documentation and represent you during inspections.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you serve clients outside Pune?<span class="faq-plus">+</span></button>
+        <div class="faq-a"><p>Yes, we support businesses across Maharashtra and the rest of India with fully remote compliance management.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is my business information kept confidential?<span class="faq-plus">+</span></button>
+        <div class="faq-a"><p>Absolutely — all client data and filings are handled under strict confidentiality at every step.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="pill-eyebrow">Get In Touch</div>
+      <h2>Get Your Free Consultation Today</h2>
+      <p>Our experts will get back to you within 2 hours on working days.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <h3>We're Here to Help</h3>
+        <p>Whether you're starting a new business or need ongoing compliance — contact us for expert guidance without any obligation.</p>
+        <div class="info-row">
+          <div class="info-icon">📞</div>
+          <div><div class="info-label">Phone / WhatsApp</div><p>+91 94216 64942<br>+91 79725 01152<br>+91 98608 49327</p></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">✉️</div>
+          <div><div class="info-label">Email</div><p>keshav.nilkanth@gmail.com</p></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div><div class="info-label">Office Address</div><p>Swargate, Pune – 411037, Maharashtra</p></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🕒</div>
+          <div><div class="info-label">Working Hours</div><p>Mon – Sat: 9:30 AM – 7:00 PM</p></div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Send Us a Message</h3>
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Your full name" required></div>
+            <div class="form-group"><label>Phone Number *</label><input type="tel" placeholder="+91 XXXXX XXXXX" required></div>
+          </div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="yourname@email.com"></div>
+          <div class="form-group">
+            <label>Service Required</label>
+            <select><option>Select a service...</option><option>EPF</option><option>ESIC</option><option>Professional Tax</option><option>MLWF</option><option>Custom Package</option></select>
+          </div>
+          <div class="form-group"><label>Your Message</label><textarea rows="4" placeholder="Tell us about your business and what you need help with..."></textarea></div>
+          <button type="submit" class="form-submit">📩 Send Message — We'll Call You Back!</button>
+          <p class="form-note">This form is a preview — connect it to your email or CRM to start receiving enquiries.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand-name">Keshav Nilkanth &amp; Associates</div>
+        <div class="foot-tag">Chartered Compliance Partners</div>
+        <p class="foot-desc">End-to-end EPF, ESIC, Professional Tax and MLWF compliance. Helping businesses across Maharashtra stay compliant and grow with confidence.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Services</h4>
+        <a href="#services">EPF</a>
+        <a href="#services">ESIC</a>
+        <a href="#services">Professional Tax</a>
+        <a href="#services">MLWF</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#why">Why Us</a>
+        <a href="#team">Our Team</a>
+        <a href="#packages">Packages</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="tel:+919421664942">+91 94216 64942</a>
+        <a href="tel:+917972501152">+91 79725 01152</a>
+        <a href="tel:+919860849327">+91 98608 49327</a>
+        <a href="mailto:keshav.nilkanth@gmail.com">keshav.nilkanth@gmail.com</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Keshav Nilkanth &amp; Associates. All rights reserved.</p>
+      <div><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919421664942?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20your%20compliance%20services." class="float-chat" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+
+<script>
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.svc-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector('.svc-panel[data-panel="' + tab.dataset.tab + '"]').classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight = null; });
+      if (!isOpen) { item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    });
+  });
+
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert("Thanks! This is a preview form — connect it to email or a CRM to start receiving real enquiries.");
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
